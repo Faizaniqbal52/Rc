@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAJPUTCLICKS â€” The Conquest Begins</title>
+  <meta name="description"
+    content="RajputClicks â€” Premium cinematic video production. Real Estate, Talking Heads, Launches & Teasers. Forged in the fires of Rajputana heritage.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Cinzel+Decorative:wght@400;700;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%238B0000' width='100' height='100'/><text x='50' y='68' font-size='50' fill='%23C9A84C' text-anchor='middle' font-family='serif'>R</text></svg>">
+</head>
+
+<body>
+
+  <!-- ============================================================
+       LAYER 1 â€” THE BATTLEFIELD (Fixed Background)
+       ============================================================ -->
+  <section id="hero" class="hero">
+    <div class="hero__bg">
+      <img src="assets/img/hero-bg.jpg" alt="Rajput Warrior on Rearing Horse â€” Cinematic Battlefield"
+        class="hero__bg-img" id="heroBgImg">
+      <!-- Atmospheric overlays -->
+      <div class="hero__vignette"></div>
+      <div class="hero__smoke"></div>
+
+      <!-- Realistic Textured Billowing Smoke (Splits on Scroll) -->
+      <div class="bottom-smoke" id="bottomSmoke">
+        <div class="smoke-half" id="smokeLeft">
+          <div class="cloud cloud-bg"></div>
+          <div class="cloud cloud-fg"></div>
+        </div>
+        <div class="smoke-half" id="smokeRight">
+          <div class="cloud cloud-bg" style="animation-delay: -35s; transform: scaleX(-1);"></div>
+          <div class="cloud cloud-fg" style="animation-delay: -20s; transform: scaleX(-1);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         HERO BRAND TITLE  RAJPUTFLIX
+         ============================================================ -->
+    <div class="hero__brand" id="heroBrand" aria-label="RajputFlix">
+      <div class="hero__brand-split">
+        <!-- Invisible spacer dictates the width/height to keep layout responsive -->
+        <img class="hero__dummy" src="assets/img/Red.png" alt="" aria-hidden="true">
+        
+        <div class="hero__layer hero__layer--top">
+          <img src="assets/img/Red.png" alt="RajputFlix Logo">
+        </div>
+        
+        <div class="hero__layer hero__layer--bottom">
+          <img src="assets/img/Red.png" alt="Jo Dridha Rakhe Dharma Ko, Tihi Rakhe Kartar">
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         MAGIC TEXT REVEAL COMPONENT
+         ============================================================ -->
+    <div id="magicTextWrapper"></div>
+
+    <!-- ============================================================
+         LAYER 4 â€” BLOOD VFX CANVAS
+         ============================================================ -->
+    <canvas id="bloodCanvas" class="blood-canvas"></canvas>
+
+    <!-- ============================================================
+         LAYER 3 â€” THE NAVBAR (Hidden, revealed by hilt slice)
+         ============================================================ -->
+    <nav id="navbar" class="navbar" aria-label="Main Navigation">
+      <button class="navbar__close" id="navbarClose" aria-label="Close menu">&#10005;</button>
+      <div class="navbar__inner">
+        <div class="navbar__left">
+          <a href="#hero" class="navbar__link">HERO</a>
+          <a href="#talking-heads" class="navbar__link">TALKING HEADS</a>
+          <a href="#launches" class="navbar__link">LAUNCHES &amp; TEASERS</a>
+        </div>
+
+        <!-- Suryavanshi Sun Icon (Center Anchor) -->
+        <a href="#hero" class="navbar__sun" aria-label="Home">
+          <svg viewBox="0 0 64 64" width="36" height="36" fill="none">
+            <circle cx="32" cy="32" r="12" fill="#C9A84C" />
+            <circle cx="32" cy="32" r="16" stroke="#C9A84C" stroke-width="1.5" fill="none" opacity="0.5" />
+            <!-- Rays -->
+            <g stroke="#C9A84C" stroke-width="2" stroke-linecap="round">
+              <line x1="32" y1="2" x2="32" y2="12" />
+              <line x1="32" y1="52" x2="32" y2="62" />
+              <line x1="2" y1="32" x2="12" y2="32" />
+              <line x1="52" y1="32" x2="62" y2="32" />
+              <line x1="10.8" y1="10.8" x2="18" y2="18" />
+              <line x1="46" y1="46" x2="53.2" y2="53.2" />
+              <line x1="53.2" y1="10.8" x2="46" y2="18" />
+              <line x1="18" y1="46" x2="10.8" y2="53.2" />
+            </g>
+            <!-- Secondary rays -->
+            <g stroke="#C9A84C" stroke-width="1" stroke-linecap="round" opacity="0.6">
+              <line x1="32" y1="6" x2="32" y2="14" />
+              <line x1="32" y1="50" x2="32" y2="58" />
+              <line x1="6" y1="32" x2="14" y2="32" />
+              <line x1="50" y1="32" x2="58" y2="32" />
+              <line x1="13" y1="13" x2="19" y2="19" />
+              <line x1="45" y1="45" x2="51" y2="51" />
+              <line x1="51" y1="13" x2="45" y2="19" />
+              <line x1="19" y1="45" x2="13" y2="51" />
+            </g>
+          </svg>
+        </a>
+
+        <div class="navbar__right">
+          <a href="#conquest" class="navbar__link">THE CONQUEST</a>
+          <a href="#contact" class="navbar__link navbar__link--cta" id="nav-pact">SEAL THE PACT</a>
+        </div>
+      </div>
+      <div class="navbar__gold-wire"></div>
+    </nav>
+
+    <!-- ============================================================
+         LAYER 2 â€” THE HILT (Draggable Interaction)
+         ============================================================ -->
+    <div id="hiltContainer" class="hilt-container">
+      <div class="hilt__label" id="hiltLabel">
+        <span class="hilt__label-text">SLIDE HILT RIGHT</span>
+        <svg class="hilt__label-arrow" viewBox="0 0 24 12" width="24" height="12" fill="none" stroke="#C9A84C"
+          stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="0" y1="6" x2="20" y2="6" />
+          <polyline points="16,2 20,6 16,10" />
+        </svg>
+      </div>
+      <div id="hilt" class="hilt">
+        <svg class="hilt__svg" viewBox="0 0 90 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Pommel (top circle) -->
+          <circle cx="45" cy="16" r="14" fill="#3d2b1a" stroke="#C9A84C" stroke-width="1.5" />
+          <circle cx="45" cy="16" r="9" fill="#2a1c10" stroke="#876525" stroke-width="1" />
+          <circle cx="45" cy="16" r="4" fill="#C9A84C" opacity="0.6" />
+
+          <!-- Grip shaft -->
+          <rect x="38" y="30" width="14" height="70" rx="3" fill="#2a1c10" stroke="#876525" stroke-width="1" />
+          <!-- Grip wrap pattern -->
+          <g stroke="#C9A84C" stroke-width="0.8" opacity="0.5">
+            <line x1="38" y1="38" x2="52" y2="42" />
+            <line x1="38" y1="46" x2="52" y2="50" />
+            <line x1="38" y1="54" x2="52" y2="58" />
+            <line x1="38" y1="62" x2="52" y2="66" />
+            <line x1="38" y1="70" x2="52" y2="74" />
+            <line x1="38" y1="78" x2="52" y2="82" />
+            <line x1="38" y1="86" x2="52" y2="90" />
+          </g>
+          <!-- Grip center diamonds -->
+          <g fill="#C9A84C" opacity="0.3">
+            <polygon points="45,36 48,40 45,44 42,40" />
+            <polygon points="45,50 48,54 45,58 42,54" />
+            <polygon points="45,64 48,68 45,72 42,68" />
+            <polygon points="45,78 48,82 45,86 42,82" />
+          </g>
+
+          <!-- Crossguard (quillons) -->
+          <path d="M8,105 Q20,95 45,98 Q70,95 82,105 Q70,112 45,110 Q20,112 8,105Z" fill="#3d2b1a" stroke="#C9A84C"
+            stroke-width="1.5" />
+          <!-- Crossguard center ornament -->
+          <ellipse cx="45" cy="104" rx="8" ry="5" fill="#C9A84C" opacity="0.25" />
+          <circle cx="45" cy="104" r="3" fill="#C9A84C" opacity="0.4" />
+
+          <!-- Guard tips -->
+          <circle cx="8" cy="105" r="4" fill="#3d2b1a" stroke="#C9A84C" stroke-width="1" />
+          <circle cx="82" cy="105" r="4" fill="#3d2b1a" stroke="#C9A84C" stroke-width="1" />
+
+          <!-- Blade stub (hinting at blade going into the page) -->
+          <rect x="41" y="110" width="8" height="50" rx="2" fill="url(#bladeGrad)" />
+          <defs>
+            <linearGradient id="bladeGrad" x1="45" y1="110" x2="45" y2="160" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7a7a7a" />
+              <stop offset="40%" stop-color="#555" />
+              <stop offset="100%" stop-color="#1a1a1a" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <!-- Blade center line -->
+          <line x1="45" y1="112" x2="45" y2="145" stroke="#999" stroke-width="0.5" opacity="0.4" />
+
+          <!-- Gold filigree accents on crossguard -->
+          <path d="M20,102 Q30,98 45,100 Q60,98 70,102" fill="none" stroke="#C9A84C" stroke-width="0.6" opacity="0.5" />
+          <path d="M22,107 Q33,110 45,108 Q57,110 68,107" fill="none" stroke="#C9A84C" stroke-width="0.6"
+            opacity="0.5" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Ambient embers canvas -->
+    <canvas id="embersCanvas" class="embers-canvas"></canvas>
+
+  </section>
+
+  <!-- ============================================================
+       CHAPTER 1 â€” TALKING HEADS (THE ROYAL COURT)
+       ============================================================ -->
+  <section id="talking-heads" class="talking-heads">
+    <div class="talking-heads__content">
+      <div class="section-heading">
+        <h2 class="section-title">Decrees of the Realm</h2>
+        <p class="section-subtitle">Victorious Campaigns & Alliances</p>
+      </div>
+
+      <div class="globe-wrapper" id="globeWrapper">
+        <canvas id="globeCanvas" class="globe-canvas"></canvas>
+        <div id="globeMarkers" class="globe-markers"></div>
+      </div>
+
+      <!-- The Orbital Ring -->
+      <div class="skills-orbit-container">
+        <div class="ring-system">
+          <div class="skills-ring">
+            <span style="--i:1">GRAPHICS DESIGNER</span>
+            <span style="--i:2">SOCIAL MEDIA MANAGEMENT</span>
+            <span style="--i:3">SEO</span>
+            <span style="--i:4">BRANDING</span>
+            <span style="--i:5">VIDEO EDITING</span>
+            <span style="--i:6">COPYWRITING</span>
+            <span style="--i:7">GRAPHICS DESIGNER</span>
+            <span style="--i:8">SEO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CHAPTER 2 â€” LAUNCHES & TEASERS (THE GILDED GALLERY)
+       ============================================================ -->
+  <section id="launches" class="launches">
+    <!-- Gilded Spiral Background Canvas -->
+    <canvas id="spiralCanvas" class="spiral-canvas"></canvas>
+    <div class="launches__overlay"></div>
+
+    <div class="launches__content">
+      <div class="section-heading">
+        <h2 class="section-title">The Gilded Gallery</h2>
+        <p class="section-subtitle">Launches, Campaigns & Teasers</p>
+      </div>
+
+      <!-- Royal Ornamental Divider -->
+      <div class="royal-divider" aria-hidden="true">
+        <span class="royal-divider__line"></span>
+        <svg class="royal-divider__gem" viewBox="0 0 24 24" width="16" height="16">
+          <path d="M12 2 L15 9 L22 12 L15 15 L12 22 L9 15 L2 12 L9 9 Z" fill="#C9A84C" />
+        </svg>
+        <span class="royal-divider__line"></span>
+      </div>
+
+      <!-- â”€â”€ 3D CIRCULAR GALLERY â”€â”€ -->
+      <div class="cg-viewport" id="circularGallery">
+        <div class="cg-scene" id="cgScene">
+          <!-- Items loaded dynamically from content.json -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CHAPTER 3 â€” MY CONQUEST (THE ORIGIN SCROLL)
+       ============================================================ -->
+  <section id="conquest" class="conquest" aria-label="My Conquest â€” About Rajputflix">
+
+    <!-- Particle / ember canvas for this section -->
+    <canvas id="conquestCanvas" class="conquest__canvas"></canvas>
+
+    <!-- Background texture gradients -->
+    <div class="conquest__bg-layers" aria-hidden="true">
+      <div class="conquest__bg-radial"></div>
+      <div class="conquest__bg-lines"></div>
+    </div>
+
+    <div class="conquest__inner">
+
+      <!-- â”€â”€ LEFT: IDENTITY SEAL â”€â”€ -->
+      <div class="conquest__seal-col" id="conquestSealCol">
+
+        <!-- Outer ring / crest frame -->
+        <div class="conquest__crest-ring" id="conquestCrest">
+          <!-- Outer pulsing aura rings (CSS only) -->
+          <div class="conquest__aura conquest__aura--1" aria-hidden="true"></div>
+          <div class="conquest__aura conquest__aura--2" aria-hidden="true"></div>
+          <div class="conquest__aura conquest__aura--3" aria-hidden="true"></div>
+
+          <svg class="conquest__crest-ring-svg" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outermost dashed orbit -->
+            <circle cx="150" cy="150" r="144" stroke="#C81414" stroke-width="0.8" stroke-dasharray="5 8"
+              opacity="0.3" />
+            <!-- Outer ring -->
+            <circle cx="150" cy="150" r="136" stroke="#C81414" stroke-width="1.5" stroke-dasharray="2 4"
+              opacity="0.25" />
+            <!-- Main border ring -->
+            <circle cx="150" cy="150" r="126" stroke="#C81414" stroke-width="2.5" opacity="0.8" />
+            <!-- Inner accent ring -->
+            <circle cx="150" cy="150" r="118" stroke="#C81414" stroke-width="1" opacity="0.35" />
+            <!-- Fine inner ring -->
+            <circle cx="150" cy="150" r="108" stroke="#C81414" stroke-width="0.5" opacity="0.2" />
+
+            <!-- Cardinal points (N, S, E, W) -->
+            <path d="M150 10 L157 24 L150 19 L143 24 Z" fill="#C81414" opacity="0.9" />
+            <path d="M150 290 L157 276 L150 281 L143 276 Z" fill="#C81414" opacity="0.9" />
+            <path d="M10 150 L24 143 L19 150 L24 157 Z" fill="#C81414" opacity="0.9" />
+            <path d="M290 150 L276 143 L281 150 L276 157 Z" fill="#C81414" opacity="0.9" />
+
+            <!-- Diagonal corner gems with halos -->
+            <circle cx="44" cy="44" r="4.5" fill="#C81414" opacity="0.6" />
+            <circle cx="44" cy="44" r="8" stroke="#C81414" stroke-width="0.6" opacity="0.2" fill="none" />
+            <circle cx="256" cy="44" r="4.5" fill="#C81414" opacity="0.6" />
+            <circle cx="256" cy="44" r="8" stroke="#C81414" stroke-width="0.6" opacity="0.2" fill="none" />
+            <circle cx="44" cy="256" r="4.5" fill="#C81414" opacity="0.6" />
+            <circle cx="44" cy="256" r="8" stroke="#C81414" stroke-width="0.6" opacity="0.2" fill="none" />
+            <circle cx="256" cy="256" r="4.5" fill="#C81414" opacity="0.6" />
+            <circle cx="256" cy="256" r="8" stroke="#C81414" stroke-width="0.6" opacity="0.2" fill="none" />
+
+            <!-- Cross-hair fine marks at 45° midpoints -->
+            <line x1="150" y1="24" x2="150" y2="30" stroke="#C81414" stroke-width="1" opacity="0.5" />
+            <line x1="150" y1="270" x2="150" y2="276" stroke="#C81414" stroke-width="1" opacity="0.5" />
+            <line x1="24" y1="150" x2="30" y2="150" stroke="#C81414" stroke-width="1" opacity="0.5" />
+            <line x1="270" y1="150" x2="276" y2="150" stroke="#C81414" stroke-width="1" opacity="0.5" />
+          </svg>
+
+          <!-- The monogram / brand identity core -->
+          <div class="conquest__monogram">
+            <img src="assets/img/Rlogo.jpg" alt="Rajputflix R Logo" class="conquest__monogram-r-img" />
+            <div class="conquest__monogram-sub">
+              <span class="conquest__monogram-brand">RAJPUTFLIX</span>
+              <span class="conquest__monogram-tagline">Heritage Â· Vision Â· Flix</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Three heritage pillars below crest -->
+        <div class="conquest__pillars" id="conquestPillars">
+          <div class="conquest__pillar conquest__pillar--reveal" id="cpillar-0" data-index="0" style="--delay:0.1s">
+            <div class="conquest__pillar-icon" id="cpillar-icon-0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <line x1="5" y1="19" x2="19" y2="5" />
+                <polyline points="15 5 19 5 19 9" />
+                <line x1="5" y1="13" x2="11" y2="19" />
+              </svg>
+            </div>
+            <div class="conquest__pillar-text">
+              <strong>Courage</strong>
+              <span>Bold storytelling forged in Rajput resilience</span>
+            </div>
+          </div>
+
+          <div class="conquest__pillar conquest__pillar--reveal" id="cpillar-1" data-index="1" style="--delay:0.25s">
+            <div class="conquest__pillar-icon" id="cpillar-icon-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+            <div class="conquest__pillar-text">
+              <strong>Vision</strong>
+              <span>Blending timeless heritage with modern media</span>
+            </div>
+          </div>
+
+          <div class="conquest__pillar conquest__pillar--reveal" id="cpillar-2" data-index="2" style="--delay:0.4s">
+            <div class="conquest__pillar-icon" id="cpillar-icon-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M15 10l4.553-2.069A1 1 0 0121 8.845v6.31a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" />
+              </svg>
+            </div>
+            <div class="conquest__pillar-text">
+              <strong>Flix</strong>
+              <span>Creation, uniqueness &amp; cinematic impact</span>
+            </div>
+          </div>
+        </div>
+
+
+
+      </div><!-- end seal col -->
+
+      <!-- â”€â”€ RIGHT: THE SCROLL (Narrative) â”€â”€ -->
+      <div class="conquest__scroll-col">
+
+        <!-- Decorative top flourish -->
+        <div class="conquest__flourish" aria-hidden="true">
+          <svg viewBox="0 0 300 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="0" y1="10" x2="110" y2="10" stroke="#C9A84C" stroke-width="0.8" opacity="0.4" />
+            <path d="M110 10 Q130 2 150 10 Q170 18 190 10" stroke="#C9A84C" stroke-width="1" opacity="0.7"
+              fill="none" />
+            <line x1="190" y1="10" x2="300" y2="10" stroke="#C9A84C" stroke-width="0.8" opacity="0.4" />
+            <circle cx="150" cy="10" r="2.5" fill="#C9A84C" opacity="0.8" />
+          </svg>
+        </div>
+
+        <p class="conquest__eyebrow">— The Origin Scroll —</p>
+        <h2 class="conquest__heading">My<br><em>Conquest</em></h2>
+
+        <div class="conquest__divider" aria-hidden="true"></div>
+
+        <div class="conquest__body">
+          <p class="conquest__lead">
+            Rajputflix is a creative media agency driven by the spirit of storytelling, heritage, and innovation.
+          </p>
+
+          <p class="conquest__text">
+            The word <strong>Rajput</strong> comes from the Sanskrit <em>Rajaputra</em> — <em>"son of a king."</em>
+            Historically,
+            Rajputs are celebrated for their courage, honor, resilience, and unwavering commitment to their values.
+            Their legacy is rooted in bravery, leadership, artistic patronage, and a strong sense of identity that has
+            shaped centuries of culture and history across India. Rajputs were not merely warriors — they were
+            protectors of art, architecture, and tradition, supporting creativity in all its forms.
+          </p>
+
+          <p class="conquest__text">
+            At Rajputflix, we draw inspiration from this powerful heritage. Our mission is to showcase the untapped
+            creative potential of Rajputs on a global stage — redefining perceptions and expressing identity through
+            modern media. We tell stories that blend tradition with innovation, highlighting talent, vision, and
+            originality in a way that resonates worldwide.
+          </p>
+
+          <p class="conquest__text conquest__text--highlight">
+            <strong>Flix</strong> represents our creative philosophy — <em>creation, vision, and uniqueness.</em>
+            It symbolises a dynamic space where ideas come to life through film, design, digital content, and
+            storytelling. Together, <strong>Rajputflix</strong> stands for a bold fusion of heritage and creativity — a
+            platform dedicated to empowering voices, celebrating culture, and pushing creative boundaries to new
+            heights.
+          </p>
+        </div>
+
+        <!-- Bottom flourish mirror -->
+        <div class="conquest__flourish conquest__flourish--bottom" aria-hidden="true">
+          <svg viewBox="0 0 300 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="0" y1="10" x2="110" y2="10" stroke="#C9A84C" stroke-width="0.8" opacity="0.4" />
+            <path d="M110 10 Q130 18 150 10 Q170 2 190 10" stroke="#C9A84C" stroke-width="1" opacity="0.7"
+              fill="none" />
+            <line x1="190" y1="10" x2="300" y2="10" stroke="#C9A84C" stroke-width="0.8" opacity="0.4" />
+            <circle cx="150" cy="10" r="2.5" fill="#C9A84C" opacity="0.8" />
+          </svg>
+        </div>
+
+      </div><!-- end scroll col -->
+
+    </div><!-- end inner -->
+  </section>
+
+  <!-- ============================================================
+       CHAPTER 4 — SEAL THE PACT (ABOUT ME + CONTACT)
+       ============================================================ -->
+  <section id="contact" class="pact" aria-label="Seal The Pact — About & Contact">
+
+    <!-- Full-bleed atmospheric layers -->
+    <div class="pact__atmosphere" aria-hidden="true">
+      <div class="pact__bg-photo"></div>
+      <div class="pact__bg-overlay"></div>
+      <div class="pact__bg-forge"></div>
+    </div>
+
+    <!-- Gold dust -->
+    <canvas id="pactCanvas" class="pact__canvas"></canvas>
+
+    <!-- ═══ CENTERED PROCLAMATION ═══ -->
+    <div class="pact__proclamation">
+
+      <!-- TOP ORNAMENT -->
+      <div class="pact__ornament pact__ornament--top" aria-hidden="true">
+        <svg viewBox="0 0 400 30" fill="none">
+          <line x1="0" y1="15" x2="150" y2="15" stroke="#C9A84C" stroke-width="0.6" opacity="0.3"/>
+          <path d="M155 15 Q175 5 200 15 Q225 25 245 15" stroke="#C9A84C" stroke-width="1" opacity="0.6" fill="none"/>
+          <line x1="250" y1="15" x2="400" y2="15" stroke="#C9A84C" stroke-width="0.6" opacity="0.3"/>
+          <circle cx="200" cy="15" r="3" fill="#C9A84C" opacity="0.7"/>
+          <circle cx="155" cy="15" r="1.5" fill="#C9A84C" opacity="0.4"/>
+          <circle cx="245" cy="15" r="1.5" fill="#C9A84C" opacity="0.4"/>
+        </svg>
+      </div>
+
+      <!-- EYEBROW -->
+      <p class="pact__eyebrow">— The Final Decree —</p>
+
+      <!-- GRAND HEADING -->
+      <h2 class="pact__heading">
+        <span class="pact__heading-main">Seal</span>
+        <em class="pact__heading-accent">The Pact</em>
+      </h2>
+
+      <!-- SEAL CREST (centered) -->
+      <div class="pact__crest">
+        <div class="pact__crest-ring" aria-hidden="true"></div>
+        <div class="pact__crest-ring pact__crest-ring--2" aria-hidden="true"></div>
+        <div class="pact__crest-core">
+          <img src="assets/img/Rlogo.jpg" alt="Rajputflix Seal" class="pact__crest-img">
+        </div>
+        <div class="pact__crest-glow" aria-hidden="true"></div>
+      </div>
+
+      <!-- NAME & TITLE -->
+      <div class="pact__title-block">
+        <h3 class="pact__name">RAJPUTFLIX</h3>
+        <div class="pact__title-line" aria-hidden="true"></div>
+        <p class="pact__subtitle">Creative Media Agency</p>
+      </div>
+
+      <!-- BODY QUOTE -->
+      <blockquote class="pact__quote">
+        <p>Every empire needs a story. Every story needs a visionary.<br>
+        This is where your brand's chapter begins — forged in heritage,
+        sharpened by modern media, and delivered with cinematic precision.</p>
+      </blockquote>
+
+      <!-- STAT BAR -->
+      <div class="pact__stat-bar">
+        <div class="pact__stat">
+          <span class="pact__stat-num" data-target="40">0</span><span class="pact__stat-suffix">+</span>
+          <span class="pact__stat-desc">Clients Empowered</span>
+        </div>
+        <div class="pact__stat-divider" aria-hidden="true"></div>
+        <div class="pact__stat">
+          <span class="pact__stat-num" data-target="100">0</span><span class="pact__stat-suffix">+</span>
+          <span class="pact__stat-desc">Projects Delivered</span>
+        </div>
+        <div class="pact__stat-divider" aria-hidden="true"></div>
+        <div class="pact__stat">
+          <span class="pact__stat-num pact__stat-inf">&infin;</span>
+          <span class="pact__stat-desc">Ambition</span>
+        </div>
+      </div>
+
+      <!-- SERVICE TAGS -->
+      <div class="pact__tags">
+        <span class="pact__tag">Video Editing</span>
+        <span class="pact__tag">Shoots</span>
+        <span class="pact__tag">Social Media</span>
+        <span class="pact__tag">Branding</span>
+        <span class="pact__tag">SEO</span>
+        <span class="pact__tag">Graphics</span>
+      </div>
+
+      <!-- DECREE CARDS -->
+      <div class="pact__decrees">
+        <a href="https://www.instagram.com/rajputflix/" target="_blank" rel="noopener" class="pact__decree" id="decree-insta">
+          <div class="pact__decree-glow" aria-hidden="true"></div>
+          <div class="pact__decree-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <circle cx="12" cy="12" r="5"/>
+              <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <div class="pact__decree-content">
+            <strong>The Royal Scroll</strong>
+            <span>@rajputflix on Instagram</span>
+          </div>
+          <div class="pact__decree-arrow">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="4" y1="10" x2="16" y2="10"/><polyline points="12,6 16,10 12,14"/></svg>
+          </div>
+        </a>
+
+        <a href="#" class="pact__decree" id="decree-email">
+          <div class="pact__decree-glow" aria-hidden="true"></div>
+          <div class="pact__decree-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <polyline points="22,4 12,13 2,4"/>
+            </svg>
+          </div>
+          <div class="pact__decree-content">
+            <strong>Dispatch a Raven</strong>
+            <span>Send us a message</span>
+          </div>
+          <div class="pact__decree-arrow">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="4" y1="10" x2="16" y2="10"/><polyline points="12,6 16,10 12,14"/></svg>
+          </div>
+        </a>
+
+        <a href="#" class="pact__decree" id="decree-whatsapp">
+          <div class="pact__decree-glow" aria-hidden="true"></div>
+          <div class="pact__decree-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+          </div>
+          <div class="pact__decree-content">
+            <strong>The War Council</strong>
+            <span>Join us on WhatsApp</span>
+          </div>
+          <div class="pact__decree-arrow">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="4" y1="10" x2="16" y2="10"/><polyline points="12,6 16,10 12,14"/></svg>
+          </div>
+        </a>
+      </div>
+
+      <!-- BOTTOM ORNAMENT -->
+      <div class="pact__ornament pact__ornament--bottom" aria-hidden="true">
+        <svg viewBox="0 0 400 30" fill="none">
+          <line x1="0" y1="15" x2="150" y2="15" stroke="#C9A84C" stroke-width="0.6" opacity="0.3"/>
+          <path d="M155 15 Q175 25 200 15 Q225 5 245 15" stroke="#C9A84C" stroke-width="1" opacity="0.6" fill="none"/>
+          <line x1="250" y1="15" x2="400" y2="15" stroke="#C9A84C" stroke-width="0.6" opacity="0.3"/>
+          <circle cx="200" cy="15" r="3" fill="#C9A84C" opacity="0.7"/>
+        </svg>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="pact__footer">
+        <p>Forged in Rajputana &middot; Mastered for the World &middot; &copy; 2026 Rajputflix</p>
+      </footer>
+
+    </div><!-- end proclamation -->
+
+  </section>
+
+
+  <!-- ============================================================
+       VIDEO LIGHTBOX MODAL
+       ============================================================ -->
+  <div id="videoModal" class="video-modal">
+    <div class="video-modal__backdrop" id="videoModalBackdrop"></div>
+    <div class="video-modal__content">
+      <button class="video-modal__close" id="videoModalClose" aria-label="Close video">&#10005;</button>
+      <div class="video-modal__frame">
+        <video id="modalVideo" class="video-modal__player" autoplay loop playsinline></video>
+        <button id="modalMuteBtn" class="video-modal__mute" aria-label="Toggle Sound">
+          <svg class="mute-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="mute-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="1" x2="1" y2="23"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+  <script src="js/main.js"></script>
+  <script type="module">
+    import createGlobe from 'https://esm.sh/cobe@0.6.3';
+
+    const markers = [
+      { id: "feat1", location: [37.78, -122.44], image: "https://images.unsplash.com/photo-1590608897129-79da98d15969?q=80&w=120&h=120&fit=crop", video: "assets/vid/vid1.mp4", caption: "Talking Heads", rotate: -5 },
+      { id: "feat2", location: [35.68, 139.65], image: "https://images.unsplash.com/photo-1598550476439-6847785fcea6?q=80&w=120&h=120&fit=crop", video: "assets/vid/vid2.mp4", caption: "Launches", rotate: 4 },
+      { id: "feat3", location: [40.71, -74.01], image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=120&h=120&fit=crop", video: "assets/vid/vid3.mp4", caption: "Real Estate", rotate: -3 },
+      { id: "feat4", location: [48.86, 2.35], image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=120&h=120&fit=crop", video: "assets/vid/vid4.mp4", caption: "Brand Story", rotate: 6 },
+      { id: "feat5", location: [-33.87, 151.21], image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?q=80&w=120&h=120&fit=crop", video: "assets/vid/vid5.mp4", caption: "Teasers", rotate: -4 },
+      { id: "feat6", location: [26.91, 75.78], image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=120&h=120&fit=crop", video: "assets/vid/vid1.mp4", caption: "Campaigns", rotate: 3 },
+    ];
+
+    const canvas = document.getElementById("globeCanvas");
+    const markersContainer = document.getElementById("globeMarkers");
+    const SPEED = 0.003;
+
+    let globe = null;
+    let phi = 0;
+
+    let pointerInteracting = null;
+    let dragOffset = { phi: 0, theta: 0 };
+    let phiOffset = 0;
+    let thetaOffset = 0;
+    let isPaused = false;
+    let isDraggingGlobe = false;
+    let hasModalOpen = false;
+
+    // 1. Render the HTML Polaroids (Decrees) into the wrapper
+    markers.forEach((m) => {
+      const decree = document.createElement('div');
+      decree.id = `decree-${m.id}`;
+      decree.className = 'decree-marker';
+
+      // Always render the polaroid image representation on the globe
+      decree.innerHTML = `
+        <img src="${m.image}" alt="${m.caption}" class="decree-img" />
+        <span class="decree-title">${m.caption}</span>
+      `;
+
+      // Make them clickable to launch the video modal
+      decree.addEventListener('click', (e) => {
+        if (isDraggingGlobe) return;
+
+        // Prevent click if marker is mostly on the back side of the globe
+        const opacity = parseFloat(getComputedStyle(decree).opacity);
+        if (opacity < 0.2) return;
+
+        e.stopPropagation();
+        if (m.video) {
+          openVideoModal(m.video);
+        }
+      });
+      markersContainer.appendChild(decree);
+    });
+
+    // 2. Setup Pointer Events for Dragging
+    function handlePointerDown(e) {
+      pointerInteracting = { x: e.clientX, y: e.clientY };
+      canvas.style.cursor = "grabbing";
+      isPaused = true;
+      isDraggingGlobe = false;
+    }
+
+    function handlePointerUp() {
+      if (pointerInteracting !== null) {
+        phiOffset += dragOffset.phi;
+        thetaOffset += dragOffset.theta;
+        dragOffset = { phi: 0, theta: 0 };
+      }
+      pointerInteracting = null;
+      canvas.style.cursor = "grab";
+      if (!hasModalOpen) {
+        isPaused = false;
+      }
+      // Delay resetting dragging flag so click event evaluates it correctly
+      setTimeout(() => { isDraggingGlobe = false; }, 50);
+    }
+
+    function handlePointerMove(e) {
+      if (pointerInteracting !== null) {
+        const dx = e.clientX - pointerInteracting.x;
+        const dy = e.clientY - pointerInteracting.y;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+          isDraggingGlobe = true;
+        }
+        dragOffset = {
+          phi: dx / 300,
+          theta: dy / 1000,
+        };
+      }
+    }
+
+    const globeWrapper = document.getElementById("globeWrapper");
+    globeWrapper.addEventListener("pointerdown", handlePointerDown, { passive: true });
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("pointerup", handlePointerUp, { passive: true });
+
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
+    canvas.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+
+    // 3. Initialize the Globe WebGL
+    function initGlobe() {
+      const width = canvas.offsetWidth;
+      if (width === 0 || globe) return;
+
+      const dpr = window.devicePixelRatio || 1;
+
+      globe = createGlobe(canvas, {
+        devicePixelRatio: dpr,
+        width: width * dpr,
+        height: width * dpr,
+        phi: 0,
+        theta: 0.2,
+        dark: 1,
+        diffuse: 1.5,
+        mapSamples: 16000,
+        mapBrightness: 4,
+        baseColor: [0.12, 0.08, 0.05],
+        markerColor: [0.8, 0.1, 0.1],
+        glowColor: [0.55, 0.1, 0.0],
+        markerElevation: 0,
+        markers: markers.map(m => ({ location: m.location, size: 0.025, id: m.id })),
+        arcs: [],
+        arcColor: [0.8, 0.65, 0.3],
+        arcWidth: 0.5,
+        arcHeight: 0.25,
+        opacity: 0.85,
+        onRender: (state) => {
+          if (!isPaused) phi += SPEED;
+          state.phi = phi + phiOffset + dragOffset.phi;
+          state.theta = 0.2 + thetaOffset + dragOffset.theta;
+
+          // ROBUST 3D-TO-2D MATH PROJECTION:
+          // Calculates the spherical map dynamically so we don't rely on brittle browser CSS Anchor support!
+          const width = canvas.offsetWidth;
+          const radius = width / 2;
+
+          markers.forEach((m) => {
+            const el = document.getElementById(`decree-${m.id}`);
+            if (!el) return;
+
+            // Map coordinates 
+            const lat = m.location[0] * Math.PI / 180;
+            const lng = (m.location[1] + 180) * Math.PI / 180;
+
+            // Base Cobe XYZ Projection
+            const x = -Math.cos(lat) * Math.cos(lng);
+            const y = Math.sin(lat);
+            const z = Math.cos(lat) * Math.sin(lng);
+
+            // FIRST: Apply globe Y-axis rotation (phi)
+            const p = state.phi;
+            const x1 = x * Math.cos(p) + z * Math.sin(p);
+            const z1 = -x * Math.sin(p) + z * Math.cos(p);
+            const y1 = y;
+
+            // SECOND: Apply globe X-axis tilt (theta)
+            const t = state.theta;
+            const y2 = y1 * Math.cos(t) - z1 * Math.sin(t);
+            const z2 = y1 * Math.sin(t) + z1 * Math.cos(t);
+            const x2 = x1;
+
+            // Translate to pixel screen coordinates (scaling slightly to sit inside the glowing rim)
+            const scale = 1.0;
+            const screenX = radius + (x2 * radius * scale);
+            const screenY = radius - (y2 * radius * scale);
+
+            const isVisible = z2 > 0;
+
+            el.style.transform = `translate(${screenX}px, ${screenY}px) translate(-50%, -50%) rotate(${m.rotate}deg)`;
+            el.style.opacity = isVisible ? '1' : '0';
+            el.style.pointerEvents = isVisible ? 'auto' : 'none';
+            el.style.filter = isVisible ? 'none' : 'blur(8px)';
+          });
+        }
+      });
+
+      setTimeout(() => { canvas.style.opacity = "1"; }, 100);
+    }
+
+    if (canvas.offsetWidth > 0) {
+      initGlobe();
+    } else {
+      const ro = new ResizeObserver((entries) => {
+        if (entries[0]?.contentRect.width > 0) {
+          ro.disconnect();
+          initGlobe();
+        }
+      });
+      ro.observe(canvas);
+    }
+
+    // Video Modal Handlers
+    const videoModal = document.getElementById('videoModal');
+    const modalVideo = document.getElementById('modalVideo');
+    const videoModalBackdrop = document.getElementById('videoModalBackdrop');
+    const videoModalClose = document.getElementById('videoModalClose');
+    const modalMuteBtn = document.getElementById('modalMuteBtn');
+
+    modalMuteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      modalVideo.muted = !modalVideo.muted;
+      if (modalVideo.muted) {
+        modalMuteBtn.classList.add('is-muted');
+      } else {
+        modalMuteBtn.classList.remove('is-muted');
+      }
+    });
+
+    function openVideoModal(videoSrc) {
+      isPaused = true;
+      hasModalOpen = true;
+      modalVideo.src = videoSrc;
+
+      // Unmuted firmly by default since user explicitly clicked the marker to launch the clip
+      modalVideo.muted = false;
+      modalMuteBtn.classList.remove('is-muted');
+      isPaused = true;
+      hasModalOpen = true;
+      modalVideo.src = videoSrc;
+      videoModal.classList.add('is-active');
+      modalVideo.play().catch(e => console.log("Auto-play prevented", e));
+    }
+
+    window.openVideoModal = openVideoModal; // make it manually accessible
+
+    function closeVideoModal() {
+      videoModal.classList.remove('is-active');
+      modalVideo.pause();
+      modalVideo.src = "";
+      hasModalOpen = false;
+      isPaused = false; // globally resumes globe
+    }
+
+    // Wiring up mouse-clicks to close modal
+    videoModalBackdrop.addEventListener('click', closeVideoModal);
+    videoModalClose.addEventListener('click', closeVideoModal);
+
+  </script>
+  <script src="js/gallery.js"></script>
+  <script src="js/spiral.js"></script>
+  <script src="js/magic-text.js"></script>
+
+  <!-- â”€â”€ CONQUEST SECTION: Scroll Reveal + Sequential Pillar Glow â”€â”€ -->
+  <script>
+    (function () {
+
+      /* â”€â”€ 1. PILLAR SCROLL-REVEAL â”€â”€ */
+      const pillarEls = [
+        document.getElementById('cpillar-0'),
+        document.getElementById('cpillar-1'),
+        document.getElementById('cpillar-2'),
+      ];
+
+      // Reveal on scroll
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              obs.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.2 });
+        pillarEls.forEach(p => obs.observe(p));
+      } else {
+        pillarEls.forEach(p => p.classList.add('is-visible'));
+      }
+
+      /* â”€â”€ 2. SEQUENTIAL GLOW SEQUENCER â”€â”€ */
+      // Each pillar lights up for HOLD_MS, then the glow gently
+      // cross-fades to the next one. All handled by CSS transitions.
+
+      const HOLD_MS = 2200;   // how long each pillar stays lit
+      const PAUSE_MS = 300;    // brief dark gap between pillars
+
+      let current = 0;
+      let sequencer = null;
+
+      function activate(idx) {
+        pillarEls.forEach((p, i) => {
+          p.classList.toggle('is-ray-active', i === idx);
+        });
+      }
+
+      function startSequence() {
+        activate(current);
+        sequencer = setInterval(() => {
+          // brief pause: turn off current
+          pillarEls[current].classList.remove('is-ray-active');
+          setTimeout(() => {
+            current = (current + 1) % 3;
+            activate(current);
+          }, PAUSE_MS);
+        }, HOLD_MS);
+      }
+
+      function stopSequence() {
+        clearInterval(sequencer);
+        pillarEls.forEach(p => p.classList.remove('is-ray-active'));
+      }
+
+      // Only run when the section is visible
+      const section = document.getElementById('conquest');
+      if (section && 'IntersectionObserver' in window) {
+        const secObs = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) {
+            startSequence();
+          } else {
+            stopSequence();
+            current = 0;
+          }
+        }, { threshold: 0.15 });
+        secObs.observe(section);
+      } else {
+        setTimeout(startSequence, 800);
+      }
+
+      /* â”€â”€ 3. GOLD DUST PARTICLE CANVAS (background section) â”€â”€ */
+      const dustCanvas = document.getElementById('conquestCanvas');
+      if (dustCanvas) {
+        const dCtx = dustCanvas.getContext('2d');
+        function resizeDust() {
+          dustCanvas.width = dustCanvas.offsetWidth;
+          dustCanvas.height = dustCanvas.offsetHeight;
+        }
+        resizeDust();
+        window.addEventListener('resize', resizeDust);
+
+        function mkDust(w, h) {
+          return {
+            x: Math.random() * w, y: Math.random() * h,
+            r: Math.random() * 1.4 + 0.3,
+            vy: -(Math.random() * 0.22 + 0.07),
+            vx: (Math.random() - 0.5) * 0.15,
+            alpha: Math.random() * 0.35 + 0.08,
+            aDir: Math.random() > 0.5 ? 1 : -1,
+            aDelta: Math.random() * 0.007 + 0.003,
+            life: 0, maxLife: Math.random() * 400 + 200,
+          };
+        }
+        const W = dustCanvas.width, H = dustCanvas.height;
+        let dust = Array.from({ length: 55 }, () => mkDust(W, H));
+
+        function drawDust() {
+          const w = dustCanvas.width, h = dustCanvas.height;
+          dCtx.clearRect(0, 0, w, h);
+          dust.forEach((p, i) => {
+            p.alpha += p.aDelta * p.aDir;
+            if (p.alpha >= 0.45 || p.alpha <= 0.05) p.aDir *= -1;
+            p.x += p.vx; p.y += p.vy; p.life++;
+            if (p.life >= p.maxLife || p.y < -10 || p.x < -10 || p.x > w + 10) {
+              dust[i] = mkDust(w, h); dust[i].y = h + 5; return;
+            }
+            dCtx.save();
+            dCtx.globalAlpha = p.alpha;
+            dCtx.fillStyle = '#C9A84C';
+            dCtx.shadowBlur = 6; dCtx.shadowColor = 'rgba(201,168,76,0.7)';
+            dCtx.beginPath(); dCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); dCtx.fill();
+            dCtx.restore();
+          });
+          requestAnimationFrame(drawDust);
+        }
+        drawDust();
+      }
+
+    })();
+  </script>
+
+  <!-- ── SEAL THE PACT: Particles + Scroll Reveals + Counter ── -->
+  <script>
+    (function () {
+
+      /* ── 1. GOLD DUST PARTICLES ── */
+      const pactCanvas = document.getElementById('pactCanvas');
+      if (pactCanvas) {
+        const ctx = pactCanvas.getContext('2d');
+        function resizePC() {
+          pactCanvas.width = pactCanvas.offsetWidth;
+          pactCanvas.height = pactCanvas.offsetHeight;
+        }
+        resizePC();
+        window.addEventListener('resize', resizePC);
+
+        function mkP(w, h) {
+          return {
+            x: Math.random() * w, y: Math.random() * h,
+            r: Math.random() * 1.4 + 0.3,
+            vy: -(Math.random() * 0.25 + 0.05),
+            vx: (Math.random() - 0.5) * 0.15,
+            alpha: Math.random() * 0.3 + 0.08,
+            aDir: Math.random() > 0.5 ? 1 : -1,
+            aDelta: Math.random() * 0.005 + 0.002,
+            life: 0, maxLife: Math.random() * 600 + 200,
+          };
+        }
+        let pts = Array.from({ length: 60 }, () => mkP(pactCanvas.width, pactCanvas.height));
+
+        function drawP() {
+          const w = pactCanvas.width, h = pactCanvas.height;
+          ctx.clearRect(0, 0, w, h);
+          pts.forEach((p, i) => {
+            p.alpha += p.aDelta * p.aDir;
+            if (p.alpha >= 0.45 || p.alpha <= 0.03) p.aDir *= -1;
+            p.x += p.vx; p.y += p.vy; p.life++;
+            if (p.life >= p.maxLife || p.y < -10 || p.x < -10 || p.x > w + 10) {
+              pts[i] = mkP(w, h); pts[i].y = h + 5; return;
+            }
+            ctx.save();
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = '#C9A84C';
+            ctx.shadowBlur = 8; ctx.shadowColor = 'rgba(201,168,76,0.5)';
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          });
+          requestAnimationFrame(drawP);
+        }
+        drawP();
+      }
+
+      /* ── 2. PROCLAMATION SCROLL REVEAL ── */
+      const revealEls = document.querySelectorAll(
+        '.pact__ornament, .pact__eyebrow, .pact__heading, .pact__crest, .pact__title-block, .pact__quote, .pact__stat-bar, .pact__tags, .pact__decree, .pact__footer'
+      );
+      revealEls.forEach((el, i) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = `opacity 0.7s ease ${i * 0.08}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${i * 0.08}s`;
+      });
+
+      if ('IntersectionObserver' in window) {
+        const rObs = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.style.opacity = '1';
+              e.target.style.transform = 'translateY(0)';
+              rObs.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(el => rObs.observe(el));
+      } else {
+        revealEls.forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
+      }
+
+      /* ── 3. STAT COUNTER ANIMATION ── */
+      const statNumbers = document.querySelectorAll('.pact__stat-num[data-target]');
+      let statAnimated = false;
+
+      function animateStats() {
+        if (statAnimated) return;
+        statAnimated = true;
+        statNumbers.forEach(el => {
+          const target = parseInt(el.dataset.target, 10);
+          let current = 0;
+          const duration = 2000;
+          const stepTime = Math.max(Math.floor(duration / target), 30);
+          const timer = setInterval(() => {
+            current++;
+            el.textContent = current;
+            if (current >= target) clearInterval(timer);
+          }, stepTime);
+        });
+      }
+
+      const pactSection = document.getElementById('contact');
+      if (pactSection && 'IntersectionObserver' in window) {
+        const sObs = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) { animateStats(); sObs.disconnect(); }
+        }, { threshold: 0.25 });
+        sObs.observe(pactSection);
+      }
+
+    })();
+  </script>
+</body>
+
+</html>

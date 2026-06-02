@@ -1,0 +1,61 @@
+{
+  "gallery": [
+    {
+      "video": "assets/vid/vid6.mp4",
+      "title": "The First Conquest",
+      "tag": "Brand Launch"
+    },
+    {
+      "video": "assets/vid/vid8.mp4",
+      "title": "The Royal Teaser",
+      "tag": "Teaser Campaign"
+    },
+    {
+      "video": "assets/vid/vid5.mp4",
+      "title": "The Grand Launch",
+      "tag": "Product Reveal"
+    },
+    {
+      "video": "assets/vid/vid2.mp4",
+      "title": "The Crown Jewel",
+      "tag": "Campaign Film"
+    },
+    {
+      "video": "assets/vid/vid4.mp4",
+      "title": "The Siege",
+      "tag": "Social Teaser"
+    }
+  ],
+  "globe": [
+    {
+      "video": "assets/vid/vid1.mp4",
+      "image": "https://images.unsplash.com/photo-1590608897129-79da98d15969?q=80&w=120&h=120&fit=crop",
+      "caption": "Talking Heads"
+    },
+    {
+      "video": "assets/vid/vid2.mp4",
+      "image": "https://images.unsplash.com/photo-1598550476439-6847785fcea6?q=80&w=120&h=120&fit=crop",
+      "caption": "Launches"
+    },
+    {
+      "video": "assets/vid/vid3.mp4",
+      "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=120&h=120&fit=crop",
+      "caption": "Real Estate"
+    },
+    {
+      "video": "assets/vid/vid4.mp4",
+      "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=120&h=120&fit=crop",
+      "caption": "Brand Story"
+    },
+    {
+      "video": "assets/vid/vid5.mp4",
+      "image": "https://images.unsplash.com/photo-1587474260584-136574528ed5?q=80&w=120&h=120&fit=crop",
+      "caption": "Teasers"
+    },
+    {
+      "video": "assets/vid/vid1.mp4",
+      "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=120&h=120&fit=crop",
+      "caption": "Campaigns"
+    }
+  ]
+}

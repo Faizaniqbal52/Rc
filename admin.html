@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rajputflix — Content Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --gold:#C9A84C; --bg:#0a0a0a; --card:#111; --border:#1e1e1e; --dim:#666; }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:#ddd;min-height:100vh;}
+
+    /* LOCK */
+    .lock{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;}
+    .lock.hidden{display:none;}
+    .lock__icon{font-size:44px;}
+    .lock__title{color:var(--gold);font-size:18px;font-weight:700;letter-spacing:.15em;}
+    .lock__input{background:#161616;border:1px solid #333;color:#fff;padding:12px 20px;font-size:15px;border-radius:8px;width:260px;text-align:center;font-family:inherit;outline:none;transition:border .3s;}
+    .lock__input:focus{border-color:var(--gold);}
+    .lock__btn{background:rgba(201,168,76,.12);color:var(--gold);border:1px solid rgba(201,168,76,.25);padding:10px 36px;font-size:12px;font-weight:600;letter-spacing:.1em;border-radius:6px;cursor:pointer;font-family:inherit;text-transform:uppercase;transition:all .3s;}
+    .lock__btn:hover{background:rgba(201,168,76,.22);border-color:var(--gold);}
+    .lock__err{color:#e55;font-size:12px;height:16px;}
+
+    /* PANEL */
+    .panel{display:none;max-width:800px;margin:0 auto;padding:40px 20px 100px;}
+    .panel.show{display:block;}
+    .header{text-align:center;margin-bottom:44px;}
+    .header__icon{font-size:36px;margin-bottom:4px;}
+    .header__title{font-size:22px;font-weight:800;color:var(--gold);letter-spacing:.08em;}
+    .header__sub{color:var(--dim);font-size:12px;margin-top:4px;}
+
+    /* SECTION */
+    .sec{margin-bottom:36px;}
+    .sec__head{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+    .sec__icon{font-size:22px;}
+    .sec__title{font-size:15px;font-weight:700;color:var(--gold);letter-spacing:.05em;}
+    .sec__desc{font-size:11px;color:var(--dim);margin-bottom:14px;padding-left:34px;}
+
+    /* VISUAL PREVIEW BANNER */
+    .preview-banner{background:linear-gradient(135deg,#141008,#1a1510);border:1px solid rgba(201,168,76,.12);border-radius:8px;padding:14px 18px;margin-bottom:14px;display:flex;align-items:center;gap:14px;}
+    .preview-banner__img{width:80px;height:50px;border-radius:4px;object-fit:cover;border:1px solid rgba(201,168,76,.15);flex-shrink:0;}
+    .preview-banner__text{font-size:11px;color:#999;line-height:1.7;}
+    .preview-banner__text strong{color:var(--gold);}
+
+    /* VIDEO CARDS */
+    .vid-list{display:flex;flex-direction:column;gap:10px;}
+    .vid-card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;transition:border .3s;}
+    .vid-card:hover{border-color:rgba(201,168,76,.2);}
+    .vid-card__num{width:32px;height:32px;border-radius:50%;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gold);flex-shrink:0;}
+    .vid-card__info{flex:1;min-width:0;}
+    .vid-card__title{font-size:13px;font-weight:600;color:#eee;}
+    .vid-card__file{font-size:10px;color:var(--dim);font-family:'Consolas',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .vid-card__tag{font-size:9px;color:var(--gold);opacity:.5;margin-top:1px;}
+    .vid-card__actions{display:flex;gap:6px;flex-shrink:0;}
+    .btn-sm{padding:6px 12px;font-size:10px;font-weight:600;border-radius:5px;cursor:pointer;font-family:inherit;text-transform:uppercase;letter-spacing:.06em;transition:all .25s;border:1px solid;}
+    .btn-edit{background:rgba(201,168,76,.08);color:var(--gold);border-color:rgba(201,168,76,.2);}
+    .btn-edit:hover{background:rgba(201,168,76,.18);border-color:var(--gold);}
+    .btn-del{background:rgba(200,20,20,.06);color:#c66;border-color:rgba(200,20,20,.15);}
+    .btn-del:hover{background:rgba(200,20,20,.12);border-color:#c44;}
+    .btn-add{width:100%;padding:12px;margin-top:10px;background:rgba(46,204,113,.04);border:1px dashed rgba(46,204,113,.2);color:#2ecc71;font-size:12px;font-weight:600;font-family:inherit;border-radius:8px;cursor:pointer;letter-spacing:.06em;transition:all .3s;text-transform:uppercase;}
+    .btn-add:hover{background:rgba(46,204,113,.1);border-color:rgba(46,204,113,.4);}
+
+    /* IMAGE SLOTS */
+    .img-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+    .img-slot{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;text-align:center;}
+    .img-slot__preview{width:100%;height:100px;border-radius:5px;object-fit:cover;background:#1a1a1a;margin-bottom:10px;display:block;}
+    .img-slot__name{font-size:12px;font-weight:600;color:#eee;margin-bottom:2px;}
+    .img-slot__file{font-size:9px;color:var(--dim);font-family:'Consolas',monospace;margin-bottom:8px;}
+    .img-slot__hint{font-size:10px;color:var(--dim);line-height:1.6;}
+    .img-slot__hint strong{color:var(--gold);}
+
+    /* SAVE BAR */
+    .save-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(10,10,10,.95);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:center;gap:14px;transform:translateY(100%);transition:transform .3s;}
+    .save-bar.show{transform:translateY(0);}
+    .save-bar__text{font-size:12px;color:var(--gold);}
+    .btn-save{background:var(--gold);color:#0a0a0a;border:none;padding:9px 28px;font-size:12px;font-weight:700;font-family:inherit;border-radius:6px;cursor:pointer;letter-spacing:.06em;text-transform:uppercase;transition:all .3s;}
+    .btn-save:hover{box-shadow:0 0 20px rgba(201,168,76,.4);}
+
+    /* TOAST */
+    .toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%) translateY(16px);background:#1a1a1a;border:1px solid rgba(201,168,76,.2);color:var(--gold);padding:10px 22px;border-radius:8px;font-size:12px;font-weight:600;opacity:0;transition:all .3s;pointer-events:none;z-index:200;white-space:nowrap;}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+    /* MODAL */
+    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:300;display:none;align-items:center;justify-content:center;}
+    .modal-bg.show{display:flex;}
+    .modal{background:#151515;border:1px solid #2a2a2a;border-radius:12px;padding:28px;width:90%;max-width:400px;}
+    .modal h3{color:var(--gold);font-size:15px;margin-bottom:14px;letter-spacing:.06em;text-align:center;}
+    .modal label{display:block;font-size:10px;color:var(--dim);text-align:left;margin-bottom:3px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;}
+    .modal input[type="text"]{width:100%;padding:9px 12px;margin-bottom:12px;background:#0d0d0d;border:1px solid #333;color:#eee;border-radius:5px;font-size:13px;font-family:inherit;outline:none;transition:border .3s;}
+    .modal input[type="text"]:focus{border-color:var(--gold);}
+    .modal__hint{font-size:10px;color:var(--dim);margin:-8px 0 12px;line-height:1.5;}
+    .modal__btns{display:flex;gap:8px;margin-top:6px;}
+    .modal__btns button{flex:1;padding:9px;font-size:11px;font-weight:600;font-family:inherit;border-radius:5px;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;transition:all .3s;}
+    .modal__cancel{background:#1a1a1a;border:1px solid #333;color:#aaa;}
+    .modal__ok{background:var(--gold);border:none;color:#0a0a0a;}
+  </style>
+</head>
+<body>
+
+<!-- LOCK -->
+<div class="lock" id="lock">
+  <div class="lock__icon">🔒</div>
+  <div class="lock__title">ADMIN ACCESS</div>
+  <input type="password" class="lock__input" id="lockPass" placeholder="Password" autofocus>
+  <button class="lock__btn" id="lockBtn">Unlock</button>
+  <div class="lock__err" id="lockErr"></div>
+</div>
+
+<!-- PANEL -->
+<div class="panel" id="panel">
+  <div class="header">
+    <div class="header__icon">🛡️</div>
+    <div class="header__title">CONTENT MANAGER</div>
+    <div class="header__sub">Click to change • No code needed</div>
+  </div>
+
+  <!-- ═══ SECTION 1: GLOBE VIDEOS ═══ -->
+  <div class="sec">
+    <div class="sec__head">
+      <span class="sec__icon">🌍</span>
+      <span class="sec__title">Globe Videos (Talking Heads Section)</span>
+    </div>
+    <div class="sec__desc">These are the small floating cards orbiting the 3D globe. Each one plays a video when clicked.</div>
+
+    <div class="preview-banner">
+      <img class="preview-banner__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='50'%3E%3Crect fill='%23111'/%3E%3Ccircle cx='40' cy='25' r='18' stroke='%23c81414' stroke-width='1.5' fill='none' opacity='.6'/%3E%3Ccircle cx='40' cy='25' r='3' fill='%23c81414' opacity='.4'/%3E%3C/svg%3E" alt="">
+      <div class="preview-banner__text">
+        <strong>Where is this?</strong> The spinning 3D globe at the top of your website. The small photo cards float around it.
+      </div>
+    </div>
+
+    <div class="vid-list" id="globeList"></div>
+    <button class="btn-add" id="addGlobeBtn">+ Add Globe Card</button>
+  </div>
+
+  <!-- ═══ SECTION 2: GALLERY CAROUSEL ═══ -->
+  <div class="sec">
+    <div class="sec__head">
+      <span class="sec__icon">🎬</span>
+      <span class="sec__title">Gallery Carousel (Gilded Gallery)</span>
+    </div>
+    <div class="sec__desc">These are the big video cards in the spinning 3D carousel below the globe section.</div>
+
+    <div class="preview-banner">
+      <img class="preview-banner__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='50'%3E%3Crect fill='%23111'/%3E%3Crect x='10' y='8' width='22' height='34' rx='2' stroke='%23C9A84C' stroke-width='.8' fill='none' opacity='.5'/%3E%3Crect x='28' y='5' width='24' height='40' rx='2' stroke='%23C9A84C' stroke-width='1' fill='none' opacity='.8'/%3E%3Crect x='48' y='8' width='22' height='34' rx='2' stroke='%23C9A84C' stroke-width='.8' fill='none' opacity='.5'/%3E%3C/svg%3E" alt="">
+      <div class="preview-banner__text">
+        <strong>Where is this?</strong> The big rotating carousel of video cards. Visitors can drag to spin and click to watch.
+      </div>
+    </div>
+
+    <div class="vid-list" id="galleryList"></div>
+    <button class="btn-add" id="addGalleryBtn">+ Add Gallery Video</button>
+  </div>
+
+  <!-- ═══ SECTION 3: IMAGES ═══ -->
+  <div class="sec">
+    <div class="sec__head">
+      <span class="sec__icon">🖼️</span>
+      <span class="sec__title">Background Images</span>
+    </div>
+    <div class="sec__desc">To change these, put a new image with the <strong>exact same filename</strong> in the assets/img/ folder.</div>
+    <div class="img-grid">
+      <div class="img-slot">
+        <img class="img-slot__preview" src="assets/img/hero-bg.jpg" alt="" onerror="this.style.background='#1a1a1a'">
+        <div class="img-slot__name">Hero Background</div>
+        <div class="img-slot__file">hero-bg.jpg</div>
+        <div class="img-slot__hint">The warrior image at the very top</div>
+      </div>
+      <div class="img-slot">
+        <img class="img-slot__preview" src="assets/img/conquest-bg.jpg" alt="" onerror="this.style.background='#1a1a1a'">
+        <div class="img-slot__name">Seal The Pact BG</div>
+        <div class="img-slot__file">conquest-bg.jpg</div>
+        <div class="img-slot__hint">Portrait behind the final section</div>
+      </div>
+      <div class="img-slot">
+        <img class="img-slot__preview" src="assets/img/Rlogo.jpg" alt="" onerror="this.style.background='#1a1a1a'">
+        <div class="img-slot__name">Brand Logo</div>
+        <div class="img-slot__file">Rlogo.jpg</div>
+        <div class="img-slot__hint">Appears on the globe &amp; final section</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SAVE BAR -->
+<div class="save-bar" id="saveBar">
+  <span class="save-bar__text">⚡ You have unsaved changes</span>
+  <button class="btn-save" id="saveBtn">Save & Download</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="modalBox">
+    <h3 id="modalTitle">Edit</h3>
+    <div id="modalFields"></div>
+    <div class="modal__btns">
+      <button class="modal__cancel" id="mCancel">Cancel</button>
+      <button class="modal__ok" id="mOk">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASS = 'rajputflix2026';
+let data = { gallery: [], globe: [] };
+let dirty = false;
+let editCtx = { section: '', index: -1 };
+
+// ═══ LOCK ═══
+const lock=document.getElementById('lock'), panel=document.getElementById('panel');
+function unlock(){
+  if(document.getElementById('lockPass').value===PASS){
+    lock.classList.add('hidden'); panel.classList.add('show');
+    sessionStorage.setItem('rp','1'); loadData();
+  } else {
+    document.getElementById('lockErr').textContent='Wrong password';
+    document.getElementById('lockPass').value='';
+    setTimeout(()=>document.getElementById('lockErr').textContent='',2000);
+  }
+}
+document.getElementById('lockBtn').onclick=unlock;
+document.getElementById('lockPass').onkeydown=e=>{if(e.key==='Enter')unlock();};
+if(sessionStorage.getItem('rp')==='1'){lock.classList.add('hidden');panel.classList.add('show');loadData();}
+
+// ═══ LOAD DATA ═══
+function loadData(){
+  fetch('content.json?'+Date.now()).then(r=>r.json()).then(d=>{
+    data=d; render();
+  }).catch(()=>{
+    data={gallery:[],globe:[]}; render();
+    showToast('⚠️ Could not load content.json');
+  });
+}
+
+// ═══ RENDER ═══
+const rom=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+
+function render(){
+  renderSection('globeList', data.globe||[], 'globe');
+  renderSection('galleryList', data.gallery||[], 'gallery');
+}
+
+function renderSection(containerId, items, section){
+  const el=document.getElementById(containerId);
+  if(!items.length){ el.innerHTML='<div style="text-align:center;padding:18px;color:#444;font-size:12px;">No items yet</div>'; return; }
+  el.innerHTML='';
+  items.forEach((item,i)=>{
+    const file=(item.video||'').split('/').pop();
+    const title=item.title||item.caption||'Untitled';
+    const tag=item.tag||'';
+    const card=document.createElement('div');
+    card.className='vid-card';
+    card.innerHTML=`
+      <div class="vid-card__num">${rom[i]||(i+1)}</div>
+      <div class="vid-card__info">
+        <div class="vid-card__title">${title}</div>
+        <div class="vid-card__file">📁 ${file}</div>
+        ${tag?'<div class="vid-card__tag">'+tag+'</div>':''}
+      </div>
+      <div class="vid-card__actions">
+        <button class="btn-sm btn-edit" data-s="${section}" data-i="${i}">✏️ Edit</button>
+        <button class="btn-sm btn-del" data-s="${section}" data-i="${i}">🗑️</button>
+      </div>`;
+    el.appendChild(card);
+  });
+  el.querySelectorAll('.btn-edit').forEach(b=>b.onclick=()=>openModal(b.dataset.s,+b.dataset.i));
+  el.querySelectorAll('.btn-del').forEach(b=>b.onclick=()=>{
+    if(confirm('Remove this item?')){
+      data[b.dataset.s].splice(+b.dataset.i,1); markDirty(); render(); showToast('🗑️ Removed');
+    }
+  });
+}
+
+// ═══ MODAL ═══
+const modalBg=document.getElementById('modalBg');
+const modalFields=document.getElementById('modalFields');
+const modalTitle=document.getElementById('modalTitle');
+
+function openModal(section, index){
+  editCtx={section, index};
+  const isGlobe=section==='globe';
+  const isNew=index<0;
+  const item=isNew?{}:data[section][index];
+  modalTitle.textContent=isNew?'Add New':'Edit';
+
+  if(isGlobe){
+    modalFields.innerHTML=`
+      <label>Video File</label>
+      <input type="text" id="mF" placeholder="e.g. vid1.mp4" value="${(item.video||'').split('/').pop()}">
+      <div class="modal__hint">Just the filename — put the file in assets/vid/</div>
+      <label>Caption</label>
+      <input type="text" id="mC" placeholder="e.g. Talking Heads" value="${item.caption||''}">
+      <label>Thumbnail URL (optional)</label>
+      <input type="text" id="mI" placeholder="https://..." value="${item.image||''}">
+      <div class="modal__hint">Leave blank to keep the current one</div>`;
+  } else {
+    modalFields.innerHTML=`
+      <label>Video File</label>
+      <input type="text" id="mF" placeholder="e.g. my-reel.mp4" value="${(item.video||'').split('/').pop()}">
+      <div class="modal__hint">Just the filename — put the file in assets/vid/</div>
+      <label>Card Title</label>
+      <input type="text" id="mT" placeholder="e.g. Brand Launch" value="${item.title||''}">
+      <label>Tag</label>
+      <input type="text" id="mG" placeholder="e.g. Campaign" value="${item.tag||''}">`;
+  }
+  modalBg.classList.add('show');
+  setTimeout(()=>document.getElementById('mF').focus(),100);
+}
+
+document.getElementById('mCancel').onclick=()=>modalBg.classList.remove('show');
+modalBg.onclick=e=>{if(e.target===modalBg)modalBg.classList.remove('show');};
+
+document.getElementById('mOk').onclick=()=>{
+  const file=document.getElementById('mF').value.trim();
+  if(!file){document.getElementById('mF').style.borderColor='#e55';return;}
+  const vidPath=file.includes('/')?file:'assets/vid/'+file;
+
+  if(editCtx.section==='globe'){
+    const entry={
+      video:vidPath,
+      caption:document.getElementById('mC').value.trim()||'Untitled',
+      image:document.getElementById('mI').value.trim()||'',
+    };
+    // Keep existing location if editing
+    if(editCtx.index>=0 && data.globe[editCtx.index].location) entry.location=data.globe[editCtx.index].location;
+    if(editCtx.index>=0) data.globe[editCtx.index]=Object.assign(data.globe[editCtx.index],entry);
+    else data.globe.push(entry);
+  } else {
+    const entry={video:vidPath, title:document.getElementById('mT').value.trim()||'Untitled', tag:document.getElementById('mG').value.trim()||''};
+    if(editCtx.index>=0) data.gallery[editCtx.index]=entry;
+    else data.gallery.push(entry);
+  }
+  markDirty(); render(); modalBg.classList.remove('show');
+  showToast(editCtx.index>=0?'✅ Updated':'✅ Added');
+};
+
+document.getElementById('addGlobeBtn').onclick=()=>openModal('globe',-1);
+document.getElementById('addGalleryBtn').onclick=()=>openModal('gallery',-1);
+
+// ═══ SAVE — Direct File Write ═══
+let fileHandle = null; // remembers the file between saves
+
+function markDirty(){dirty=true;document.getElementById('saveBar').classList.add('show');}
+
+document.getElementById('saveBtn').onclick = async () => {
+  const json = JSON.stringify(data, null, 2);
+
+  // Modern browsers: write directly to the file
+  if ('showSaveFilePicker' in window) {
+    try {
+      // First time: ask user to pick the file. After that, reuse the handle.
+      if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: 'content.json',
+          types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }]
+        });
+      }
+      const writable = await fileHandle.createWritable();
+      await writable.write(json);
+      await writable.close();
+      dirty = false;
+      document.getElementById('saveBar').classList.remove('show');
+      showToast('✅ Saved! Refresh your website to see changes.');
+    } catch (e) {
+      if (e.name !== 'AbortError') {
+        showToast('⚠️ Save failed. Try again.');
+      }
+    }
+  } else {
+    // Fallback for older browsers: download the file
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+    a.download = 'content.json'; a.click();
+    dirty = false;
+    document.getElementById('saveBar').classList.remove('show');
+    showToast('💾 Downloaded! Move content.json to your website folder.');
+  }
+};
+
+function showToast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg;
+  t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3000);
+}
+</script>
+</body>
+</html>
